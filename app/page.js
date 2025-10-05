@@ -1,6 +1,10 @@
 import { supabase } from '@/lib/supabase';
 import VideoCard from '@/components/VideoCard';
 
+// Add this line to disable caching
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 async function getVideos() {
   const { data, error } = await supabase
     .from('videos')
